@@ -308,11 +308,17 @@ function home(){
 .cue i{display:block;width:60px;height:1px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}.cue i::after{content:"";position:absolute;inset:0;background:#fff;animation:cu 2s var(--ease) infinite}
 @keyframes cu{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(max-width:800px){.hero .bg{inset:0}.hero .bg::after{background:linear-gradient(0deg,rgba(13,12,11,.92) 0,rgba(13,12,11,.55) 45%,rgba(13,12,11,.15) 75%)}.cue{display:none}.hero .tx{max-width:none;right:18px}.hero .sm{display:none}.ring{top:auto;bottom:22vh;width:120px;height:120px}.hero .tx{top:auto;bottom:34vh}}
-.stmt{max-width:1300px;margin:0 auto;padding:clamp(120px,16vw,240px) clamp(18px,3.2vw,48px);}
-.stmt p.big{font:400 clamp(32px,4.6vw,74px)/1.14 var(--serif);letter-spacing:-.02em}
-.stmt .w{opacity:.14;transition:opacity .4s}
+.stmt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:center;padding:clamp(100px,12vw,180px) 0}
+.stmt .pic{position:relative;aspect-ratio:4/5;background:var(--bone);overflow:hidden}
+.stmt .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.stmt .pic span{position:absolute;left:20px;bottom:18px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.stmt p.big{font:400 clamp(24px,2.5vw,40px)/1.3 var(--serif);letter-spacing:-.01em;max-width:760px;margin-top:28px}
+.stmt .w{opacity:.18;transition:opacity .4s}
 .stmt .w.on{opacity:1}
-.stmt .meta{display:flex;justify-content:space-between;align-items:center;margin-top:60px;flex-wrap:wrap;gap:20px}
+.stmt .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:30px;border-top:1px solid var(--line);max-width:760px}
+.stmt .facts b{display:block;font:400 clamp(26px,2.4vw,36px)/1 var(--serif)}
+.stmt .facts span{display:block;margin-top:10px;font-size:12px;color:var(--mute);line-height:1.5}
+@media(max-width:900px){.stmt{grid-template-columns:minmax(0,1fr)}.stmt .pic{max-width:420px}.stmt .facts{grid-template-columns:minmax(0,1fr)}}
 .hz{position:relative;background:var(--bone);overflow:hidden}
 .hz .top{display:flex;justify-content:space-between;align-items:flex-end;padding-top:110px;gap:20px;flex-wrap:wrap}
 .hz h2{font-size:clamp(56px,8vw,130px)}
@@ -367,9 +373,13 @@ function home(){
  <div class="cue">Scroll <i></i></div>
 </section>
 
-<section class="stmt"><p class="k" style="color:var(--gold);margin-bottom:40px">The house of AYRA</p>
- <p class="big" id="stmt">Born in Karachi, AYRA makes fewer things and makes them properly. Every hide is chosen by hand, every edge burnished, every stitch placed to last — leather that softens, darkens and becomes entirely yours.</p>
- <div class="meta"><a class="btn" href="#about">Discover the atelier</a><span class="k" style="color:var(--mute)">Est. Karachi · Genuine leather</span></div></section>
+<section class="wrap stmt">
+ <div class="pic mask"><img src="${src("chain1")}" alt="Fluff Puff Cloud Bag with chain strap in sage leather" loading="lazy"><span>Fluff Puff · sage</span></div>
+ <div><p class="k" style="color:var(--gold)">The house of AYRA</p>
+  <p class="big" id="stmt">Born in Karachi, AYRA makes fewer things — and makes them properly. Every hide is chosen by hand, every edge burnished, every stitch placed to last.</p>
+  <div class="facts">${[["100%","Genuine leather, selected hide by hide"],["By hand","Cut, stitched and finished in our atelier"],["COD","Cash on delivery across Pakistan"]].map((f,i)=>`<div class="rv" style="--d:${i*.1}s"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
+  <a class="btn" href="#about" style="margin-top:48px">Discover the atelier</a></div>
+</section>
 
 <section class="hz" id="hz"><div class="wrap top"><div><p class="k" style="color:var(--gold)">The collection</p><h2 style="margin-top:20px">New season</h2></div><span class="count"><span id="hzN">01</span> / ${String(coll.length).padStart(2,"0")}</span></div>
  <div class="track" id="track">${coll.map(x=>card(x)).join("")}<div class="end"><h3 style="font-size:clamp(36px,3.4vw,56px)">See every piece</h3><a class="btn solid" href="#shop" style="align-self:flex-start">Shop all</a></div></div></section>
@@ -392,7 +402,7 @@ function initHome(){
  /* statement word reveal */
  const st=$("#stmt");st.innerHTML=st.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
  const ws=$$("#stmt .w");
- if(G&&ST){ST.create({trigger:st,start:"top 80%",end:"bottom 45%",scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<n))}})}else ws.forEach(w=>w.classList.add("on"));
+ if(G&&ST){ST.create({trigger:st,start:"top 85%",end:"bottom 55%",scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<n))}})}else ws.forEach(w=>w.classList.add("on"));
  /* horizontal collection */
  const hz=$("#hz"),tr=$("#track");const cards=tr.querySelectorAll(".card");
  if(G&&ST&&innerWidth>900){
